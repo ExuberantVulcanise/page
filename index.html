@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arcade Haven</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="site-shell topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <span>Arcade Haven</span>
+        </div>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#games">Games</a>
+          <a href="#tictactoe">Tic-Tac-Toe</a>
+          <a href="#chess">Chess</a>
+          <a href="#guess">Guess</a>
+          <a href="#memory">Memory</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-shell">
+      <section class="hero">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <h1>Play <span class="accent">fun</span> games online.</h1>
+            <p>
+              Arcade Haven is a tiny browser game hub with casual challenges,
+              quick wins, and colorful mini-games built in plain HTML, CSS, and JavaScript.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#games">Start playing</a>
+              <a class="secondary-btn" href="#guess">Try a challenge</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong>3</strong>
+                <span>Mini Games</span>
+              </div>
+              <div class="stat-box">
+                <strong>1</strong>
+                <span>Browser Hub</span>
+              </div>
+              <div class="stat-box">
+                <strong>∞</strong>
+                <span>Fun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Game preview">
+            <div class="game-showcase">
+              <div class="game-showcase-inner">
+                <div class="showcase-top">
+                  <span>Arcade</span>
+                  <span>Live</span>
+                </div>
+                <div class="showcase-board">
+                  <div class="showcase-cell">X</div>
+                  <div class="showcase-cell">O</div>
+                  <div class="showcase-cell">X</div>
+                  <div class="showcase-cell">O</div>
+                  <div class="showcase-cell">X</div>
+                  <div class="showcase-cell">O</div>
+                  <div class="showcase-cell">X</div>
+                  <div class="showcase-cell">O</div>
+                  <div class="showcase-cell">X</div>
+                </div>
+                <div class="showcase-footer">
+                  <span>High Score</span>
+                  <strong>88%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="games">
+        <div class="section-heading">
+          <h2>Game collection</h2>
+        </div>
+
+        <div class="games-grid">
+          <article id="tictactoe" class="game-panel">
+            <h3>Tic-Tac-Toe</h3>
+            <p>Race to a line of symbols and switch between local play or a quick AI challenge.</p>
+            <div class="game-shell">
+              <div class="ttt-settings">
+                <div class="mode-switch" role="group" aria-label="Tic-Tac-Toe mode selection">
+                  <button class="mode-btn active" type="button" data-mode="pvp">2 Players</button>
+                  <button class="mode-btn" type="button" data-mode="ai">Vs AI</button>
+                </div>
+                <label class="size-picker" for="ttt-size">
+                  <span>Board size</span>
+                  <select id="ttt-size">
+                    <option value="3" selected>3 × 3</option>
+                    <option value="4">4 × 4</option>
+                    <option value="5">5 × 5</option>
+                  </select>
+                </label>
+              </div>
+              <div class="ttt-ai-wrap">
+                <label class="size-picker" for="ttt-ai-skill">
+                  <span>AI skill</span>
+                  <select id="ttt-ai-skill">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </label>
+              </div>
+              <div id="ttt-board" class="ttt-board" aria-label="Tic tac toe board"></div>
+              <div id="ttt-status" class="ttt-status">Player X's turn</div>
+              <button id="ttt-reset" class="game-btn" type="button">Reset board</button>
+            </div>
+          </article>
+
+          <article id="chess" class="game-panel">
+            <h3>Chess</h3>
+            <p>Play a quick browser chess match and switch between local play and AI opponents.</p>
+            <div class="game-shell chess-shell">
+              <div class="ttt-settings">
+                <div class="mode-switch" role="group" aria-label="Chess mode selection">
+                  <button class="chess-mode-btn active" type="button" data-mode="pvp">2 Players</button>
+                  <button class="chess-mode-btn" type="button" data-mode="ai">Vs AI</button>
+                </div>
+                <label class="size-picker" for="chess-ai-skill">
+                  <span>AI skill</span>
+                  <select id="chess-ai-skill">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </label>
+              </div>
+              <div id="chess-board" class="chess-board" aria-label="Chess board"></div>
+              <div id="chess-status" class="ttt-status">White to move</div>
+              <button id="chess-reset" class="game-btn" type="button">Reset chess</button>
+            </div>
+          </article>
+
+          <article id="clicker" class="game-panel clicker-panel">
+            <h3>Ultimate Clicker Sim</h3>
+            <p>Build your empire, purchase upgrades, automate production, and prestige for permanent gains.</p>
+            <div class="game-shell">
+              <div class="clicker-header">
+                <div>
+                  <div class="clicker-label">Credits</div>
+                  <div id="clicker-total" class="clicker-total">0</div>
+                </div>
+                <button id="clicker-prestige" class="clicker-prestige" type="button">Prestige</button>
+              </div>
+
+              <div class="clicker-stats">
+                <div class="clicker-stat"><span>Per Click</span><strong id="clicker-click-power">1</strong></div>
+                <div class="clicker-stat"><span>Auto / sec</span><strong id="clicker-auto-rate">0</strong></div>
+                <div class="clicker-stat"><span>Multiplier</span><strong id="clicker-multiplier">1x</strong></div>
+                <div class="clicker-stat"><span>Prestige</span><strong id="clicker-prestige-count">0</strong></div>
+              </div>
+
+              <button id="clicker-main" class="clicker-main" type="button">Generate Credits</button>
+
+              <div class="clicker-section-title">Upgrades</div>
+              <div id="clicker-upgrades" class="clicker-upgrades"></div>
+
+              <div class="clicker-section-title">Achievements</div>
+              <div id="clicker-achievements" class="clicker-achievements"></div>
+            </div>
+          </article>
+
+          <article id="guess" class="game-panel">
+            <h3>Number Guess</h3>
+            <p>Guess the hidden number from 1 to 100 and see how sharp your instincts are.</p>
+            <div class="game-shell">
+              <div class="guess-controls">
+                <input id="guess-input" class="guess-input" type="number" min="1" max="100" placeholder="Enter a number" />
+                <button id="guess-btn" class="guess-btn" type="button">Guess</button>
+              </div>
+              <div id="guess-result" class="guess-result">Pick a number and start guessing.</div>
+              <button id="guess-reset" class="game-btn" type="button">New round</button>
+            </div>
+          </article>
+
+          <article id="memory" class="game-panel">
+            <h3>Memory Match</h3>
+            <p>Flip cards to uncover matching symbols and clear the board in as few moves as possible.</p>
+            <div class="game-shell">
+              <div class="memory-controls">
+                <span id="memory-moves" class="game-meta">Moves: 0</span>
+              </div>
+              <div id="memory-grid" class="memory-grid" aria-label="Memory game board"></div>
+              <button id="memory-reset" class="game-btn" type="button">Shuffle cards</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="prestige-modal" class="prestige-modal hidden" aria-hidden="true">
+      <div class="prestige-backdrop" data-close="prestige"></div>
+      <div class="prestige-dialog" role="dialog" aria-modal="true" aria-labelledby="prestige-title">
+        <h3 id="prestige-title">Prestige</h3>
+        <p id="prestige-summary">Reset your run for permanent bonuses.</p>
+        <div class="prestige-grid">
+          <div class="prestige-card">
+            <span>Requirement</span>
+            <strong id="prestige-requirement">Lifetime 2,500 credits</strong>
+          </div>
+          <div class="prestige-card">
+            <span>Gain</span>
+            <strong id="prestige-gain">0 prestige</strong>
+          </div>
+          <div class="prestige-card">
+            <span>Bonus</span>
+            <strong id="prestige-bonus">+1 click power</strong>
+          </div>
+          <div class="prestige-card">
+            <span>Current</span>
+            <strong id="prestige-current">0 prestige</strong>
+          </div>
+        </div>
+        <div class="prestige-actions">
+          <button id="prestige-cancel" class="secondary-btn" type="button">Cancel</button>
+          <button id="prestige-confirm" class="primary-btn" type="button">Confirm Prestige</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
