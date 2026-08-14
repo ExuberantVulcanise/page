@@ -790,11 +790,11 @@ const clickerUpgrades = {
   tap: { name: 'Double Tap', baseCost: 20, description: '+1 click power', apply: () => { clickerState.clickPower += 1; } },
   bot: { name: 'Worker Bot', baseCost: 60, description: '+1 auto per second', apply: () => { clickerState.autoRate += 1; } },
   drone: { name: 'Drone Fleet', baseCost: 220, description: '+5 auto per second', apply: () => { clickerState.autoRate += 5; } },
-  turbo: { name: 'Turbo Boost', baseCost: 500, description: 'x1.5 total multiplier', apply: () => { clickerState.multiplier *= 1.5; } },
+  turbo: { name: 'Turbo Boost', baseCost: 500, description: '+0.5 total multiplier', apply: () => { clickerState.multiplier += 0.5; } },
   factory: { name: 'Factory Line', baseCost: 1400, description: '+12 click power and +10 auto/sec', apply: () => { clickerState.clickPower += 12; clickerState.autoRate += 10; } },
   overseer: { name: 'AI Overseer', baseCost: 3500, description: '+15 auto/sec and +8 click power', apply: () => { clickerState.autoRate += 15; clickerState.clickPower += 8; } },
-  nexus: { name: 'Neural Nexus', baseCost: 8200, description: 'x2.0 multiplier', apply: () => { clickerState.multiplier *= 2.0; } },
-  synergy: { name: 'Synergy Engine', baseCost: 15000, description: '+25 auto/sec, x1.3 multiplier', apply: () => { clickerState.autoRate += 25; clickerState.multiplier *= 1.3; } }
+  nexus: { name: 'Neural Nexus', baseCost: 8200, description: '+1.0 multiplier', apply: () => { clickerState.multiplier += 1.0; } },
+  synergy: { name: 'Synergy Engine', baseCost: 15000, description: '+25 auto/sec, +0.3 multiplier', apply: () => { clickerState.autoRate += 25; clickerState.multiplier += 0.3; } }
 };
 
 function getClickerUpgradeCost(key) {
